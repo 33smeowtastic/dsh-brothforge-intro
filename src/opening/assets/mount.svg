@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35 -35 620 620" width="620" height="620" role="img" aria-label="黑色底座">
+  <defs>
+    <filter id="baseShadow" x="-9%" y="-9%" width="118%" height="126%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="7" stdDeviation="6.5" flood-color="#141a1a" flood-opacity=".37"/>
+    </filter>
+    <linearGradient id="obsidianBody" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#1e2426"/>
+      <stop offset="50%" stop-color="#171c1e"/>
+      <stop offset="100%" stop-color="#121618"/>
+    </linearGradient>
+    <path id="baseCut" d="M 186.97 57.11 Q 193.85 54.45 191.84 44.01 Q 189.97 33.53 199.30 30.45 A 256.00 256.00 0 0 1 462.23 100.41 Q 467.62 106.38 462.17 112.30 Q 456.68 118.18 462.04 124.62 A 240.00 240.00 0 0 1 506.27 210.86 Q 507.67 216.13 511.77 218.16 L 535.58 221.97 Q 542.00 223.00 543.71 229.27 L 549.29 249.73 Q 551.00 256.00 545.03 258.58 L 519.05 269.82 Q 514.00 272.00 512.17 277.19 L 509.15 285.73 Q 507.49 290.44 506.70 294.41 A 232.00 232.00 0 0 1 434.70 443.29 Q 430.84 446.87 435.59 453.35 Q 440.30 459.88 435.07 464.42 A 248.00 248.00 0 0 1 415.47 479.38 Q 410.80 482.52 407.07 478.38 Q 403.38 474.21 397.06 478.15 A 237.00 237.00 0 0 1 195.89 498.41 Q 190.84 496.55 188.27 500.93 Q 185.68 505.28 178.49 502.36 A 247.00 247.00 0 0 1 43.64 361.50 Q 41.74 356.23 47.13 353.46 Q 52.54 350.73 50.27 343.71 A 235.00 235.00 0 0 1 40.57 258.61 Q 40.97 253.70 33.12 251.71 Q 25.28 249.63 25.98 243.54 A 251.00 251.00 0 0 1 31.25 215.13 Q 32.55 210.04 40.50 211.29 Q 48.44 212.59 50.51 205.51 A 235.00 235.00 0 0 1 186.97 57.11 Z M 458.00 275.00 A 183.00 183.00 0 1 0 92.00 275.00 A 183.00 183.00 0 1 0 458.00 275.00 Z" fill-rule="evenodd" clip-rule="evenodd"/>
+    <clipPath id="baseClip">
+      <use href="#baseCut" clip-rule="evenodd"/>
+    </clipPath>
+  </defs>
+
+  <!-- 底座主体与精密边缘倒角 -->
+  <use href="#baseCut" fill="url(#obsidianBody)" stroke="#2c3436" stroke-width="0.7" filter="url(#baseShadow)"/>
+  <g clip-path="url(#baseClip)" fill="none" pointer-events="none">
+    <use href="#baseCut" stroke="#364042" stroke-width="1.6" stroke-opacity="0.55"/>
+  </g>
+
+  <g data-base-ink="">
+    <!-- 内层结构基准线与沉孔定位痕（底座单独视图保持 360° 完整度） -->
+    <g data-print="" fill="none" stroke-linecap="round">
+      <path d="M 479.35 311.03 A 207.50 207.50 0 0 1 80.01 345.97" stroke="#3d4745" stroke-width="0.8" stroke-dasharray="28 6 6 6"/>
+      <path d="M 70.65 311.03 A 207.50 207.50 0 0 1 238.97 70.65" stroke="#3d4745" stroke-width="0.8" stroke-dasharray="28 6 6 6"/>
+      <g transform="translate(232.07 54.13)">
+        <circle r="14.5" stroke="#36403e" stroke-width="0.7" stroke-dasharray="18 5"/>
+        <circle r="10.8" stroke="#53605b" stroke-width="0.85"/>
+        <circle r="4.8" stroke="#687670" stroke-width="0.8"/>
+        <circle r="1.4" fill="#687670"/>
+      </g>
+      <circle cx="320.95" cy="491.17" r="1.8" stroke="#5c6963" stroke-width="0.85"/>
+      <circle cx="298.10" cy="494.79" r="1.8" stroke="#5c6963" stroke-width="0.85"/>
+      <circle cx="275.00" cy="496.00" r="1.8" stroke="#5c6963" stroke-width="0.85"/>
+      <circle cx="251.90" cy="494.79" r="1.8" stroke="#5c6963" stroke-width="0.85"/>
+    </g>
+
+    <!-- 360° 内缘阶梯轨道（叠装后始终清晰可见） -->
+    <g data-print="" fill="none">
+      <circle cx="275.0" cy="275.0" r="190.0" stroke="#36403e" stroke-width="0.75" stroke-dasharray="18 5 4 5"/>
+      <path d="M 461.20 275.00 L 468.50 275.00" stroke="#c2cdc6" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M 457.17 323.81 L 459.88 324.54" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 438.33 369.30 L 440.76 370.70" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 407.58 407.58 L 411.12 411.12" stroke="#8c9a92" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M 369.30 438.33 L 370.70 440.76" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 323.81 457.17 L 324.54 459.88" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 275.00 461.20 L 275.00 468.50" stroke="#c2cdc6" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M 226.19 457.17 L 225.46 459.88" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 180.70 438.33 L 179.30 440.76" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 142.42 407.58 L 138.88 411.12" stroke="#8c9a92" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M 111.67 369.30 L 109.24 370.70" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 92.83 323.81 L 90.12 324.54" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 88.80 275.00 L 81.50 275.00" stroke="#c2cdc6" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M 92.83 226.19 L 90.12 225.46" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 111.67 180.70 L 109.24 179.30" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 142.42 142.42 L 138.88 138.88" stroke="#8c9a92" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M 180.70 111.67 L 179.30 109.24" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 226.19 92.83 L 225.46 90.12" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 275.00 88.80 L 275.00 81.50" stroke="#c2cdc6" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M 323.81 92.83 L 324.54 90.12" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 369.30 111.67 L 370.70 109.24" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 407.58 142.42 L 411.12 138.88" stroke="#8c9a92" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M 438.33 180.70 L 440.76 179.30" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <path d="M 457.17 226.19 L 459.88 225.46" stroke="#5c6862" stroke-width="0.75" stroke-linecap="round"/>
+      <circle cx="275.00" cy="90.00" r="1.25" fill="#8fc729"/>
+    </g>
+
+    <!-- 顶部主暴露区：同轴光学编码器旋钮 (-75°) -->
+    <g data-print="" transform="translate(333.23 57.67)">
+      <circle r="15.8" fill="none" stroke="#47534e" stroke-width="0.75" stroke-dasharray="22 4.5" transform="rotate(-24)"/>
+      <circle r="11.6" fill="#101416" stroke="#9aa7a0" stroke-width="0.95"/>
+      <circle r="6.4" fill="none" stroke="#6d7b74" stroke-width="0.75"/>
+      <circle r="2.3" fill="#dbe3da"/>
+      <path d="M 0 -14.2 V -11.6 M 11.6 0 H 14.2 M 0 11.6 V 14.2 M -14.2 0 H -11.6" fill="none" stroke="#87958d" stroke-width="0.75" stroke-linecap="round"/>
+      <circle cx="0" cy="-14.2" r="1.1" fill="#8fc729"/>
+    </g>
+
+    <!-- 顶部主暴露区：弧形游标精密刻尺 (-62° ~ -44°) -->
+    <g data-print="" fill="none">
+      <path d="M 376.45 74.17 A 225.00 225.00 0 0 1 440.09 122.13" stroke="#0e1214" stroke-width="15.0" stroke-linecap="round"/>
+      <path d="M 377.11 82.96 A 217.50 217.50 0 0 1 431.46 123.91" stroke="#4c5853" stroke-width="0.7"/>
+      <path d="M 384.15 69.71 A 232.50 232.50 0 0 1 442.25 113.49" stroke="#4c5853" stroke-width="0.7"/>
+      <path d="M 378.19 80.93 L 383.07 71.75" stroke="#cfd9d2" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="385.23" cy="67.68" r="0.95" fill="#9aa7a0"/>
+      <path d="M 383.11 81.56 L 386.43 75.62" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 387.14 83.87 L 390.58 78.00" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 391.12 86.26 L 394.68 80.47" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 395.04 88.73 L 398.73 83.01" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 397.91 92.78 L 403.73 84.16" stroke="#cfd9d2" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="406.30" cy="80.34" r="0.95" fill="#9aa7a0"/>
+      <path d="M 402.74 93.92 L 406.66 88.36" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 406.50 96.64 L 410.54 91.16" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 410.21 99.43 L 414.36 94.04" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 413.86 102.30 L 418.12 97.00" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 416.28 106.62 L 422.97 98.66" stroke="#cfd9d2" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="425.93" cy="95.13" r="0.95" fill="#9aa7a0"/>
+      <path d="M 420.97 108.26 L 425.44 103.15" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 424.43 111.36 L 429.01 106.34" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 427.82 114.52 L 432.51 109.60" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 431.15 117.76 L 435.94 112.93" stroke="#74827b" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M 433.11 122.31 L 440.59 115.09" stroke="#cfd9d2" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="443.90" cy="111.89" r="0.95" fill="#9aa7a0"/>
+      <polygon points="403.79,104.09 398.14,104.89 404.58,109.74" fill="#dbe3da"/>
+    </g>
+
+    <!-- 右上凹台双轨导引线与三联状态微点 (-39° ~ -17°) -->
+    <g data-print="" fill="none" stroke-linecap="round">
+      <path d="M 298.77 66.35 A 210.00 210.00 0 0 1 476.86 217.12" stroke="#5c6a63" stroke-width="0.85"/>
+      <path d="M 449.54 138.63 A 221.50 221.50 0 0 1 486.25 208.39" stroke="#78867f" stroke-width="0.95" stroke-dasharray="16 4 3 4"/>
+      <path d="M 446.39 141.09 L 452.70 136.17" stroke="#9aa7a0" stroke-width="0.9"/>
+      <path d="M 482.43 209.60 L 490.06 207.19" stroke="#9aa7a0" stroke-width="0.9"/>
+      <circle cx="459.46" cy="140.98" r="1.5" fill="#8fc729"/>
+      <circle cx="467.29" cy="152.50" r="1.4" fill="none" stroke="#8c9a92" stroke-width="0.85"/>
+      <circle cx="474.41" cy="164.46" r="1.4" fill="none" stroke="#8c9a92" stroke-width="0.85"/>
+    </g>
+
+    <!-- 右侧机械凸耳外露微纹（精准避让白色翼片） -->
+    <g data-print="" fill="none" stroke-linecap="round">
+      <path d="M 512.0 227.5 H 533.0 L 538.5 233.0" stroke="#7d8b84" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M 516.0 232.5 H 529.0 M 519.0 236.5 H 532.0" stroke="#9aa7a0" stroke-width="1.05"/>
+      <circle cx="538.0" cy="227.5" r="1.35" fill="#b4c0b9"/>
+    </g>
+
+    <!-- 右下外露边缘与凸耳定标纹 -->
+    <g data-print="" fill="none" stroke-linecap="round">
+      <path d="M 495.69 325.95 A 226.50 226.50 0 0 1 462.78 401.66" stroke="#6d7b74" stroke-width="0.85" stroke-dasharray="8 3.5"/>
+      <path d="M 419.28 463.02 L 423.84 468.97" stroke="#9aa7a0" stroke-width="1.05"/>
+      <path d="M 430.23 461.31 A 242.50 242.50 0 0 1 414.78 473.16" stroke="#6e7c75" stroke-width="0.8"/>
+    </g>
+
+    <!-- 左下暴露弧翼同心游标刻度（与白色环片左下刻度同心嵌套） -->
+    <g data-print="" fill="none" stroke-linecap="round">
+      <path d="M 174.75 489.98 A 237.20 237.20 0 0 1 56.66 367.68" stroke="#5c6a63" stroke-width="0.85"/>
+      <path d="M 165.73 476.25 A 229.00 229.00 0 0 1 70.06 377.18" stroke="#3f4a46" stroke-width="0.7"/>
+      <path d="M 171.04 479.04 L 167.31 486.35" stroke="#c2cdc6" stroke-width="1.15" stroke-linecap="round"/>
+      <circle cx="165.95" cy="489.02" r="0.9" fill="#8fa096"/>
+      <path d="M 160.64 476.86 L 158.27 481.03" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 151.83 471.60 L 149.28 475.67" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 143.26 465.97 L 140.53 469.92" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 134.95 459.96 L 132.05 463.78" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 128.82 451.28 L 123.59 457.59" stroke="#c2cdc6" stroke-width="1.15" stroke-linecap="round"/>
+      <circle cx="121.68" cy="459.90" r="0.9" fill="#8fa096"/>
+      <path d="M 119.16 446.87 L 115.94 450.42" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 111.72 439.81 L 108.34 443.22" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 104.59 432.43 L 101.07 435.69" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 97.80 424.75 L 94.13 427.84" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 93.73 414.93 L 87.24 419.95" stroke="#c2cdc6" stroke-width="1.15" stroke-linecap="round"/>
+      <circle cx="84.86" cy="421.78" r="0.9" fill="#8fa096"/>
+      <path d="M 85.27 408.51 L 81.34 411.27" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 79.55 399.99 L 75.51 402.58" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 74.22 391.23 L 70.06 393.64" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 69.28 382.25 L 65.02 384.46" stroke="#74827b" stroke-width="0.78" stroke-linecap="round"/>
+      <path d="M 67.46 371.78 L 60.02 375.25" stroke="#c2cdc6" stroke-width="1.15" stroke-linecap="round"/>
+      <circle cx="57.30" cy="376.51" r="0.9" fill="#8fa096"/>
+    </g>
+
+    <!-- 左侧 9:15 定位键微标 -->
+    <g data-print="" fill="none" stroke-linecap="round">
+      <path d="M 29.79 241.41 A 247.50 247.50 0 0 1 34.04 218.48" stroke="#8c9a92" stroke-width="0.95"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+.bfs-dial-art,
+.bfi-dial-stage {
+  --bfs-card-dark-line: #707276;
+}
+
+.bfs-dial .bfs-dial-art .command-deck[data-command-deck] .deck-ring-entry,
+.bfi-dial-stage .bfi-ring-entry {
+  --card-fill: #f0f1ea;
+  --bfi-card-active-ink: var(--bfi-card-icon-light);
+  --bfi-card-active-signal: var(--bfi-card-signal-light);
+  --card-hover: #fffef4;
+  --card-line: #bcbcbc;
+  --card-ink: #191919;
+  --card-muted: #505050;
+}
+
+.bfs-dial[data-bfs-host-theme="dark"] .command-deck[data-command-deck] .deck-ring-entry[data-entry="chat"],
+.bfs-dial[data-bfs-host-theme="light"] .command-deck[data-command-deck] .deck-ring-entry:not([data-entry="chat"]),
+.bfi-root[data-background-theme="light"] .bfi-ring-entry:not([data-entry="qa"]),
+.bfi-root[data-background-theme="dark"] .bfi-ring-entry[data-entry="qa"] {
+  --card-fill: #232527;
+  --bfi-card-active-ink: var(--bfi-card-icon-dark);
+  --bfi-card-active-signal: var(--bfi-card-signal-dark);
+  --card-hover: #36383b;
+  --card-line: var(--bfs-card-dark-line);
+  --card-ink: #f5f5f5;
+  --card-muted: #d0d0d0;
+}
+
+/* The final audible lock flips the opening card before the native handoff. */
+.bfi-root[data-background-theme="light"][data-final-lock] .bfi-ring-entry {
+  --card-fill: #f0f1ea;
+  --bfi-card-active-ink: var(--bfi-card-icon-light);
+  --bfi-card-active-signal: var(--bfi-card-signal-light);
+  --card-hover: #fffef4;
+  --card-line: #bcbcbc;
+  --card-ink: #191919;
+  --card-muted: #505050;
+}
+
+.bfi-root[data-background-theme="dark"][data-final-lock] .bfi-ring-entry {
+  --card-fill: #232527;
+  --bfi-card-active-ink: var(--bfi-card-icon-dark);
+  --bfi-card-active-signal: var(--bfi-card-signal-dark);
+  --card-hover: #36383b;
+  --card-line: var(--bfs-card-dark-line);
+  --card-ink: #f5f5f5;
+  --card-muted: #d0d0d0;
+}
+
+.bfs-dial-art .deck-ring-scale circle[cx="500"][cy="18"][r="5"],
+.bfi-ring-scale circle[cx="500"][cy="18"][r="5"] {
+  fill: var(--accent, #555550);
+  transform: translateY(13px);
+}
+
+.bfs-dial-core:is(.deck-ring-picture, .bfi-ring-core) {
+  /* Match the original core footprint so the picture reaches the collar. */
+  --bfs-core-size: 61.44%;
+  position: absolute;
+  top: calc(var(--deck-ring-pivot-y, var(--bfi-pivot-y)) - var(--bfs-core-size) / 2);
+  left: calc(var(--deck-ring-pivot-x, var(--bfi-pivot-x)) - var(--bfs-core-size) / 2);
+  width: var(--bfs-core-size);
+  height: var(--bfs-core-size);
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--bfi-line, #a4aaa5) 70%, transparent);
+  border-radius: 50%;
+  clip-path: circle(50%);
+  overflow: hidden;
+  isolation: isolate;
+  background: #171717;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .35);
+  filter: none;
+}
+
+.bfs-dial[data-bfs-theme="dark"] .bfs-dial-core { --bfi-line: #5a5a5a; }
+
+.bfs-dial-core::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: var(--bfs-core-bleed) center / cover no-repeat;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.bfs-dial-core > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}

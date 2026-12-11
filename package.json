@@ -1,0 +1,44 @@
+{
+  "name": "@brothforge/dsh-intro",
+  "version": "1.0.0",
+  "description": "Icosahedron Opening",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "NOTICE.md",
+    "index.js",
+    "dist/client.js",
+    "dist/workshop-shell/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "licenses/Manrope-OFL.txt"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "prepack": "npm run build && node --check dist/workshop-shell/activate.js && node -e \"require('node:fs').accessSync('dist/workshop-shell/workshop-shell.tgz');require('node:fs').accessSync('dist/workshop-shell/release.json')\""
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

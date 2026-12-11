@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35 -35 620 620" width="620" height="620" role="img" aria-label="工坊外圈刻度">
+
+  <g fill="none" stroke="#555550" stroke-width="1.05">
+    <g data-period="110" data-sense="1">
+      <g transform="translate(274.45 281.05) scale(.569) translate(-500 -500)">
+        <circle cx="500" cy="500" r="484" stroke-dasharray="140 45 12 8 80 115"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(0 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(3.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(7.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(11.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(15 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(18.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(22.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(26.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(30 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(33.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(37.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(41.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(45 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(48.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(52.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(56.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(60 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(63.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(67.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(71.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(78.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(82.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(86.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(90 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(93.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(97.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(101.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(105 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(108.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(112.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(116.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(120 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(123.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(127.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(131.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(135 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(138.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(142.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(146.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(150 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(153.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(157.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(161.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(165 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(168.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(172.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(176.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(180 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(183.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(187.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(191.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(195 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(198.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(202.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(206.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(210 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(213.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(217.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(221.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(225 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(228.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(232.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(236.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(240 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(243.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(247.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(251.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(255 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(258.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(262.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(266.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(270 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(273.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(277.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(281.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(285 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(288.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(292.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(296.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(300 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(303.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(307.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(311.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(315 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(318.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(322.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(326.25 500 500)"/>
+        <line x1="500" y1="8" x2="500" y2="23" transform="rotate(330 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(333.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(337.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(341.25 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(345 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(348.75 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(352.5 500 500)"/>
+        <line x1="500" y1="16" x2="500" y2="23" transform="rotate(356.25 500 500)"/>
+        <circle cx="500" cy="18" r="5" fill="#555550"/>
+      </g>
+    </g>
+    <g data-period="76" data-sense="-1" opacity=".5">
+      <g transform="translate(274.45 281.05) scale(.569) translate(-500 -500)">
+        <circle cx="500" cy="500" r="452" stroke-dasharray="2 7 50 150"/>
+        <path d="M95 333L75 333L65 345 M830 800L855 800L872 783"/>
+      </g>
+    </g>
+  </g>
+</svg>

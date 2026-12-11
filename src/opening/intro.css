@@ -1,0 +1,555 @@
+.bfi-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  /* The Pocket host may narrow its containing block while a drawer is open. */
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Manrope", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  background: transparent;
+  --bfi-light-surface: #f2f2f2;
+  --bfi-cover-base: var(--bfi-light-surface);
+  --bfi-veil: var(--dsw-alias-bg-base, var(--bfi-cover-base));
+  --bfi-ink: #101316;
+  --bfi-muted: #565c5d;
+  --bfi-line: #a4aaa5;
+  color: var(--bfi-ink);
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bfi-root:focus { outline: none; }
+
+.bfi-root::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+
+.bfi-root[data-theme="dark"] {
+  --bfi-cover-base: #0b0c0e;
+  --bfi-ink: #f2f2f2;
+  --bfi-muted: #a6abb2;
+  --bfi-line: #5a5a5a;
+}
+
+.bfi-root[data-background-theme="light"] {
+  --bfi-cover-base: var(--bfi-light-surface);
+  --bfi-veil: var(--bfi-light-surface);
+}
+
+.bfi-root[data-exiting="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bfi-root[data-live-dial-handoff][data-exiting="true"] {
+  transition: opacity 300ms linear 120ms;
+}
+
+.bfi-root[data-live-dial-handoff][data-cards-handed-off] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms linear 20ms;
+}
+
+.bfi-root[data-live-dial-handoff][data-cards-handed-off] .bfi-skip-corner {
+  pointer-events: none;
+}
+
+.bfi-hold-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(var(--bfi-veil), var(--bfi-veil)), var(--bfi-cover-base);
+  pointer-events: none;
+}
+
+/* Feathered radial transparency halo — zero hard rectangular box or DSH frame */
+.bfi-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 50% 49%,
+    color-mix(in srgb, var(--bfi-veil) 96%, transparent) 0%,
+    color-mix(in srgb, var(--bfi-veil) 86%, transparent) 22%,
+    color-mix(in srgb, var(--bfi-veil) 52%, transparent) 44%,
+    color-mix(in srgb, var(--bfi-veil) 14%, transparent) 64%,
+    transparent 82%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  mask-image: radial-gradient(circle at 50% 49%, #000 0%, #000 32%, rgba(0, 0, 0, 0.5) 54%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 49%, #000 0%, #000 32%, rgba(0, 0, 0, 0.5) 54%, transparent 78%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bfi-root[data-reveal="opening"] .bfi-veil {
+  opacity: 0.28;
+}
+
+.bfi-root[data-reveal="open"] .bfi-veil,
+.bfi-root[data-exiting="true"] .bfi-veil {
+  opacity: 0;
+}
+
+/* Subtle radial energy bloom around center during hold / emerge */
+.bfi-center-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(64vw, 560px);
+  height: min(64vw, 560px);
+  transform: translate(-50%, -50%) scale(0.72);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent, #bff55c) 14%, transparent) 0%, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bfi-root:is([data-phase="holding"], [data-assembling]) .bfi-center-aura {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.bfi-root[data-reveal="open"] .bfi-center-aura {
+  opacity: 0;
+}
+
+/* Keep the incoming plate's transition active until the opening is removed. */
+html:has(.bfi-root[data-live-dial-handoff]) [data-bfs-workshop-home] .deck-assembly {
+  opacity: 0;
+  transition: opacity 240ms linear;
+}
+
+html:has(.bfi-root[data-live-dial-handoff][data-exiting="true"]) [data-bfs-workshop-home] .deck-assembly {
+  opacity: 1;
+}
+
+html:has(.bfi-root[data-live-dial-handoff][data-cards-handed-off]) [data-bfs-workshop-home] .deck-assembly {
+  opacity: 1;
+  transition-duration: 60ms;
+}
+
+/* Quiet minimal skip control in corner only (no full-screen boxed header/footer) */
+.bfi-skip-corner {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.bfi-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--bfi-muted) 26%, transparent);
+  background: color-mix(in srgb, var(--bfi-veil) 72%, transparent);
+  color: var(--bfi-muted);
+  font: 500 11px/1 "Manrope", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 140ms, border-color 140ms, opacity 240ms;
+}
+
+.bfi-skip-btn:hover {
+  color: var(--bfi-ink);
+  border-color: color-mix(in srgb, var(--bfi-ink) 45%, transparent);
+}
+
+.bfi-skip-btn:focus-visible {
+  outline: 2px solid var(--accent, #bff55c);
+  outline-offset: 2px;
+}
+
+.bfi-root[data-reveal="open"] .bfi-skip-corner {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bfi-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bfi-hold-zone {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.bfi-hold-zone:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent, #bff55c);
+}
+
+/* Center-anchored unboxed HUD directly beneath the floating 20-hedron */
+.bfi-hud {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bfi-hud[data-hidden="true"] {
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.95);
+}
+
+/* Official borderless 5x7 LED dot countdown */
+.bfi-led-matrix {
+  display: grid;
+  grid-template-columns: repeat(5, 4px);
+  grid-auto-rows: 4px;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 150ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bfi-led-matrix[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bfi-led-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 0;
+  background: transparent;
+  opacity: 0;
+  transition: background-color 70ms ease, opacity 70ms ease;
+}
+
+.bfi-led-dot[data-on="true"] {
+  background: var(--accent, #bff55c);
+  opacity: 1;
+}
+
+.bfi-prompt-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.bfi-prompt-zh {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--bfi-ink);
+  opacity: 0.84;
+}
+
+.bfi-prompt-en {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bfi-muted);
+  opacity: 0.78;
+}
+
+.bfi-progress-track {
+  width: 112px;
+  height: 1.5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--bfi-muted) 22%, transparent);
+  overflow: hidden;
+}
+
+.bfi-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent, #bff55c);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Authentic Mechanical Dial Emergence Stage */
+.bfi-dial-stage {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  container-type: inline-size;
+  pointer-events: none;
+  --bfi-pivot-x: 49.9113%;
+  --bfi-pivot-y: 50.9758%;
+}
+
+.bfi-ring-artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+
+.bfi-ring-vector {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.bfi-ring-vector svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bfi-ring-pivot {
+  transform-origin: var(--bfi-pivot-x) var(--bfi-pivot-y);
+}
+
+.bfi-ring-scale {
+  color: var(--bfi-ink);
+}
+
+.bfi-ring-core {
+  will-change: transform, opacity;
+}
+
+.bfi-ring-index {
+  position: absolute;
+  left: var(--bfi-pivot-x);
+  bottom: calc(100% + 8px);
+  /* Keep horizontal centering independent of the animated vertical transform. */
+  translate: -50% 0;
+  width: clamp(98px, 26cqi, 142px);
+  height: auto;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.bfi-ring-index line {
+  stroke: var(--bfi-muted);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.bfi-ring-index line[data-major="true"] {
+  stroke: var(--bfi-ink);
+  stroke-width: 1.3;
+  opacity: 0.92;
+}
+
+.bfi-ring-index line[data-center="true"] {
+  stroke: var(--accent, #bff55c);
+  stroke-width: 1.85;
+  opacity: 1;
+}
+
+.bfi-ring-entries {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bfi-ring-slot {
+  position: absolute;
+  left: var(--bfi-pivot-x);
+  top: var(--bfi-pivot-y);
+  width: 0;
+  height: 0;
+  will-change: transform, opacity;
+}
+
+.bfi-ring-entry {
+  position: relative;
+  width: clamp(106px, 28.5cqi, 162px);
+  height: clamp(62px, 16.5cqi, 94px);
+  padding: var(--bfi-card-pt, clamp(7px, 1.8cqi, 12px)) var(--bfi-card-pr, clamp(9px, 2.2cqi, 14px)) var(--bfi-card-pb, clamp(7px, 1.8cqi, 12px)) var(--bfi-card-pl, clamp(9px, 2.2cqi, 14px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--card-ink);
+  will-change: transform, opacity;
+}
+
+@container (min-width: 480px) {
+  .bfi-ring-entry {
+    width: clamp(106px, 30cqi, 174px);
+    height: clamp(62px, 17.5cqi, 102px);
+  }
+}
+
+.bfi-entry-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.bfi-entry-surface path {
+  fill: var(--card-fill);
+  stroke: var(--card-line);
+  stroke-width: 1.15;
+}
+
+.bfi-entry-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--card-muted);
+}
+
+.bfi-entry-icon {
+  width: var(--bfi-card-icon, clamp(12px, 2.5cqi, 16px));
+  height: var(--bfi-card-icon, clamp(12px, 2.5cqi, 16px));
+  color: var(--bfi-card-active-ink, #191919);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bfi-entry-etch {
+  margin-inline-end: 9px; translate: 0 4px;
+  width: var(--bfi-card-etch, 22px);
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.52;
+}
+
+.bfi-ring-entry strong {
+  font-size: var(--bfi-card-title, clamp(12px, 2.4cqi, 15px));
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.bfi-entry-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: var(--bfi-card-detail, clamp(9.5px, 1.75cqi, 11px));
+  color: var(--card-muted);
+  white-space: nowrap;
+}
+
+.bfi-entry-foot > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bfi-entry-foot[data-visible="false"] { display: none; }
+
+/* Handoff uses the same resolved child blocks as the real settings card. */
+.bfi-ring-entry[data-live-card] { display: block; }
+.bfi-ring-entry[data-live-card] .bfi-entry-tools { display: contents; }
+.bfi-ring-entry[data-live-card] .bfi-entry-surface { filter: var(--bfi-live-shadow, none); }
+.bfi-ring-entry[data-live-card] .bfi-entry-surface path {
+  fill: var(--bfi-live-fill); stroke: var(--bfi-live-line); stroke-width: var(--bfi-live-outline-width);
+}
+.bfi-ring-entry[data-live-card] .bfi-entry-title {
+  color: var(--bfi-live-text); font-family: var(--bfi-live-font);
+  font-weight: var(--bfi-live-weight); line-height: var(--bfi-live-leading);
+  letter-spacing: var(--bfi-live-tracking); white-space: nowrap;
+}
+.bfi-ring-entry[data-live-card] .bfi-entry-icon {
+  color: var(--bfi-live-icon-ink); stroke-width: var(--bfi-live-icon-stroke);
+}
+.bfi-ring-entry[data-live-card] .bfi-entry-etch {
+  margin: 0; translate: none; opacity: 1; color: var(--bfi-live-etch-ink);
+  stroke-width: var(--bfi-live-etch-stroke);
+}
+.bfi-ring-entry .bfi-etch-register circle { stroke: var(--bfi-card-active-signal, #505050); }
+.bfi-ring-entry[data-live-card] .bfi-etch-register circle {
+  stroke: var(--bfi-live-dot-ink); fill: var(--bfi-live-dot-fill);
+}
+/* Paint only: the final audio cue also sets data-final-lock. No second timer. */
+.bfi-root[data-final-lock] .bfi-ring-entry[data-live-card] .bfi-entry-surface path {
+  fill: var(--bfi-cue-fill); stroke: var(--bfi-cue-border);
+}
+.bfi-root[data-final-lock] .bfi-ring-entry[data-live-card] .bfi-entry-title { color: var(--bfi-cue-text); }
+.bfi-root[data-final-lock] .bfi-ring-entry[data-live-card] .bfi-entry-icon { color: var(--bfi-cue-icon); }
+.bfi-root[data-final-lock] .bfi-ring-entry[data-live-card] .bfi-entry-etch,
+.bfi-root[data-final-lock] .bfi-ring-entry[data-live-card] .bfi-entry-foot { color: var(--bfi-cue-muted); }
+.bfi-root[data-final-lock] .bfi-ring-entry[data-live-card] .bfi-etch-register circle { stroke: var(--bfi-cue-dot); }
+
+.bfi-ring-entry[data-register="true"] .bfi-etch-marks,
+.bfi-ring-entry[data-register="false"] .bfi-etch-register { display: none; }
+.bfi-ring-entry[data-live-card] .bfi-entry-foot {
+  color: var(--bfi-live-detail-ink); font-family: var(--bfi-live-font);
+  font-weight: var(--bfi-live-foot-weight); line-height: var(--bfi-live-foot-leading);
+  padding-top: var(--bfi-live-foot-pad, 0px);
+  border-top: var(--bfi-live-foot-border-w, 0px) solid var(--bfi-live-foot-border);
+  box-sizing: border-box;
+}
+.bfi-ring-entry[data-live-card] .bfi-entry-title{position:absolute;left:var(--bfi-title-x);top:var(--bfi-title-y);width:var(--bfi-title-w);height:var(--bfi-title-h);}
+.bfi-ring-entry[data-live-card] .bfi-entry-icon{position:absolute;left:var(--bfi-icon-x);top:var(--bfi-icon-y);width:var(--bfi-icon-w);height:var(--bfi-icon-h);}
+.bfi-ring-entry[data-live-card] .bfi-entry-etch{position:absolute;left:var(--bfi-etch-x);top:var(--bfi-etch-y);width:var(--bfi-etch-w);height:var(--bfi-etch-h);}
+.bfi-ring-entry[data-live-card] .bfi-entry-foot{position:absolute;left:var(--bfi-foot-x);top:var(--bfi-foot-y);width:var(--bfi-foot-w);height:var(--bfi-foot-h);}
+
+
+.bfi-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bfi-delay {
+  display: block;
+  margin-top: .5rem;
+  color: var(--bfi-muted);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bfi-root,
+  .bfi-root[data-live-dial-handoff][data-exiting="true"],
+  .bfi-root[data-live-dial-handoff][data-cards-handed-off],
+  .bfi-veil,
+  .bfi-center-aura,
+  .bfi-hud,
+  html:has(.bfi-root[data-live-dial-handoff]) [data-bfs-workshop-home] .deck-assembly,
+  html:has(.bfi-root[data-live-dial-handoff][data-cards-handed-off]) [data-bfs-workshop-home] .deck-assembly,
+  .bfi-led-dot { transition: none; }
+  .bfi-root[data-assembling] .bfi-canvas { visibility: hidden; }
+}
