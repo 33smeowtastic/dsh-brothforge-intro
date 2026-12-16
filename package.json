@@ -1,12 +1,12 @@
 {
   "name": "@brothforge/dsh-intro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Icosahedron Opening",
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=22",
-    "dsh": "0.2.2-rc.5"
+    "dsh": "0.3.0-rc.2"
   },
   "exports": {
     ".": "./index.js",
@@ -18,7 +18,9 @@
     "NOTICE.md",
     "index.js",
     "dist/client.js",
-    "dist/workshop-shell/",
+    "dist/workshop-shell/activate.js",
+    "dist/workshop-shell/workshop-shell.tgz",
+    "dist/workshop-shell/release.json",
     "cordis.patch.yml",
     "icon.svg",
     "locale/*.json",
@@ -27,7 +29,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test",
-    "prepack": "npm run build && node --check dist/workshop-shell/activate.js && node -e \"require('node:fs').accessSync('dist/workshop-shell/workshop-shell.tgz');require('node:fs').accessSync('dist/workshop-shell/release.json')\""
+    "prepack": "npm run build && node --check dist/workshop-shell/activate.js && node verify-shell.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
